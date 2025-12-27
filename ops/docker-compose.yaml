@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  caddy:
+    image: caddy:2-alpine
+    container_name: caddy-load-balancer
+    restart: unless-stopped
+    volumes:
+      - ./caddy_config/Caddyfile:/etc/caddy/Caddyfile
+    ports:
+      - "3001:80"
+    networks:
+      - sandbox-net
+
+  test-example1:
+    image: contaier-code:v1
+    container_name: test-container-1
+    hostname: test-container-1
+    networks:
+      - sandbox-net
+
+networks:
+  sandbox-net:
+    driver: bridge

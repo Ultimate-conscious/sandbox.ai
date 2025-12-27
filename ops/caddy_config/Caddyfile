@@ -1,0 +1,5 @@
+*.localhost:80 {
+    # Extract the subdomain (like nginx-test from nginx-test.localhost)
+    reverse_proxy {labels.1}:3000
+}
+# The {labels.N} placeholder extracts the Nth label from the hostname.
